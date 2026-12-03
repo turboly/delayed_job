@@ -9,16 +9,16 @@ Gem::Specification.new do |spec|
   spec.email          = ['brian@collectiveidea.com']
   spec.files          = %w[CHANGELOG.md CONTRIBUTING.md LICENSE.md README.md Rakefile delayed_job.gemspec]
   spec.files          += Dir.glob('{contrib,lib,recipes,spec}/**/*') # rubocop:disable SpaceAroundOperators
-  spec.homepage       = 'http://github.com/collectiveidea/delayed_job'
+  spec.homepage       = 'https://github.com/turboly/delayed_job'
   spec.licenses       = ['MIT']
   spec.name           = 'delayed_job'
   spec.require_paths  = ['lib']
   spec.summary        = 'Database-backed asynchronous priority queue system -- Extracted from Shopify'
   spec.test_files     = Dir.glob('spec/**/*')
-  spec.version        = '4.2.0'
+  spec.version        = '4.2.0.turboly'
   spec.metadata       = {
-    'changelog_uri'   => 'https://github.com/collectiveidea/delayed_job/blob/master/CHANGELOG.md',
-    'bug_tracker_uri' => 'https://github.com/collectiveidea/delayed_job/issues',
-    'source_code_uri' => 'https://github.com/collectiveidea/delayed_job'
+    'changelog_uri'   => 'https://github.com/turboly/delayed_job/blob/master/CHANGELOG.md',
+    'bug_tracker_uri' => 'https://github.com/turboly/delayed_job/issues',
+    'source_code_uri' => 'https://github.com/turboly/delayed_job'
   }
 end

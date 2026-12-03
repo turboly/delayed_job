@@ -3,6 +3,29 @@ you're reading the documentation for the master branch.
 [View documentation for the latest release
 (4.2.0).](https://github.com/collectiveidea/delayed_job/tree/v4.2.0)**
 
+Turboly fork
+============
+This is Turboly's fork of [collectiveidea/delayed_job](https://github.com/collectiveidea/delayed_job),
+based on upstream **4.2.0** (Rails 8.0/8.1 support). It adds two features on top of upstream:
+
+* **Exclude queues**: `--exclude-specified-queues` (script) or `EXCLUDE_SPECIFIED_QUEUES=YES` (rake),
+  or `Delayed::Worker.exclude_specified_queues = true`, makes the worker skip the queues given by
+  `--queue`/`--queues`/`QUEUE`/`QUEUES` instead of only working them. Based on upstream PR
+  [#1019](https://github.com/collectiveidea/delayed_job/pull/1019). The actual filtering happens in
+  the backend, so the backend gem (e.g. Turboly's `delayed_job_active_record` fork) must honor
+  `Delayed::Worker.exclude_specified_queues`.
+* **Notes**: `Delayed::Job.enqueue(job, :notes => '...')` and `object.delay(:notes => '...')` store a
+  note on the job; it defaults to `''`. The `delayed_jobs` table needs a `notes` column.
+
+Use it from a Rails app by pointing at a release tag:
+
+```ruby
+gem 'delayed_job', :git => 'https://github.com/turboly/delayed_job.git', :tag => 'v4.2.0.turboly'
+```
+
+When upgrading to a newer upstream release, start from the upstream tag and re-apply the two
+features above (see `spec/turboly_extensions_spec.rb` for their specs).
+
 Delayed::Job
 ============
 [![Gem Version](https://badge.fury.io/rb/delayed_job.svg)][gem]
@@ -248,8 +271,8 @@ You can then do the following:
     RAILS_ENV=production script/delayed_job --queue=tracking start
     RAILS_ENV=production script/delayed_job --queues=mailers,tasks start
 
-    # Option --exclude-specified-queues will do inverse of queues processing by skipping onces from --queue, --queues.
-    # If both --pool=* --exclude-specified-queues given, no exclusions will by applied on "*".
+    # Option --exclude-specified-queues inverts queue processing: the queues given by --queue/--queues are skipped instead.
+    # If both --pool=* and --exclude-specified-queues are given, no exclusions will be applied on "*".
 
     # Use the --pool option to specify a worker pool. You can use this option multiple times to start different numbers of workers for different queues.
     # The following command will start 1 worker for the tracking queue,
@@ -277,8 +300,8 @@ Work off queues by setting the `QUEUE` or `QUEUES` environment variable.
     QUEUE=tracking rake jobs:work
     QUEUES=mailers,tasks rake jobs:work
 
-If EXCLUDE_SPECIFIED_QUEUES set to YES, then queues defined by QUEUE, QUEUES will be skipped instead.
-See option --exclude-specified-queues description for specal case of queue "*"
+If EXCLUDE_SPECIFIED_QUEUES is set to YES, the queues defined by QUEUE or QUEUES will be skipped instead.
+See the --exclude-specified-queues option description for the special case of queue "*".
 
 Restarting delayed_job
 ======================

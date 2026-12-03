@@ -1,3 +1,9 @@
+4.2.0.turboly - 2026-12-03
+=======================
+* Rebase Turboly fork on upstream 4.2.0 (Rails 8.0/8.1 support).
+* Re-apply fork features: `exclude_specified_queues` worker option and `notes` job attribute.
+* Add specs for the fork features.
+
 4.2.0 - 2025-12-29
 =======================
 * Add dependencies for benchmark and logger which are moving out of stdlib.
